@@ -27,7 +27,7 @@ const gauge = (used: number, kind: string, isPreview: boolean): string => {
   const angle = Math.PI * (1 - left / 100)
   const nx = cx + Math.cos(angle) * (r - 22)
   const ny = cy - Math.sin(angle) * (r - 22)
-  const label = (KINDS[kind] ?? 'PLAN LIMIT') + (isPreview ? ' · PREVIEW' : '')
+  const label = KINDS[kind] ?? 'PLAN LIMIT'
 
   return (
     `<g opacity="0.85">` +
@@ -39,6 +39,7 @@ const gauge = (used: number, kind: string, isPreview: boolean): string => {
     `<text x="${cx + r}" y="${cy + 34}" text-anchor="middle" fill="#f1ece0" fill-opacity="0.45" font-family="monospace" font-size="20">F</text>` +
     `<text x="${cx}" y="${cy + 44}" text-anchor="middle" fill="${tone}" font-family="monospace" font-size="30" font-weight="700">${Math.round(left)}% LEFT</text>` +
     `<text x="${cx}" y="${cy + 76}" text-anchor="middle" fill="#f1ece0" fill-opacity="0.5" font-family="monospace" font-size="18" letter-spacing="3">${label}</text>` +
+    (isPreview ? `<text x="${cx}" y="${cy + 102}" text-anchor="middle" fill="#e0a030" fill-opacity="0.8" font-family="monospace" font-size="18" letter-spacing="3">PREVIEW</text>` : '') +
     `</g>`
   )
 }
@@ -128,11 +129,13 @@ const draw = (used: number, isPreview: boolean, fuel = ''): string => {
     `<g opacity="0.8">${grid}${parts.join('')}` +
     `<line x1="150" x2="1470" y1="${y(last).toFixed(1)}" y2="${y(last).toFixed(1)}" stroke="${tone}" stroke-dasharray="6 8" stroke-opacity="0.7"/>` +
     `<circle class="pulse" cx="${lastX.toFixed(1)}" cy="${y(last).toFixed(1)}" r="7" fill="${tone}"/></g>` +
-    `<text x="150" y="120" fill="#f1ece0" fill-opacity="0.5" font-family="monospace" font-size="30" letter-spacing="4">CTX · CONTEXT WINDOW${isPreview ? ' · PREVIEW' : ''}</text>` +
+    `<text x="150" y="112" fill="#f1ece0" fill-opacity="0.6" font-family="monospace" font-size="40" font-weight="700" letter-spacing="6">CTX</text>` +
+    `<text x="150" y="146" fill="#f1ece0" fill-opacity="0.45" font-family="monospace" font-size="18" letter-spacing="3">CONTEXT WINDOW</text>` +
+    (isPreview ? `<text x="150" y="172" fill="#e0a030" fill-opacity="0.8" font-family="monospace" font-size="18" letter-spacing="3">PREVIEW</text>` : '') +
     `<text x="1470" y="120" text-anchor="end" fill="${tone}" fill-opacity="0.85" font-family="monospace" font-size="44" font-weight="700">${Math.round(level)}% USED</text>` +
     (isBroken
-      ? `<g class="pulse"><rect x="500" y="800" width="600" height="56" rx="8" fill="#e0525a" fill-opacity="0.85"/>` +
-        `<text x="800" y="838" text-anchor="middle" fill="#0b0f12" font-family="monospace" font-size="28" font-weight="700" letter-spacing="5">CIRCUIT BREAKER</text></g>`
+      ? `<g class="pulse"><rect x="1190" y="146" width="280" height="46" rx="7" fill="#e0525a" fill-opacity="0.9"/>` +
+        `<text x="1330" y="177" text-anchor="middle" fill="#0b0f12" font-family="monospace" font-size="21" font-weight="700" letter-spacing="3">CIRCUIT BREAKER</text></g>`
       : '') +
     fuel +
     `</svg>`
