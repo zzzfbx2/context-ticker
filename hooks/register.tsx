@@ -166,11 +166,7 @@ export const register: Register = on => {
       await update($, limit, () => fullest.percentUsed)
       await update($, limitKind, () => fullest.kind)
     }
-    const set = await $.theme.set(LOOK)
-
-    if (!set.isDrawn) {
-      $.ui.status(set.reason)
-    }
+    await $.theme.set(LOOK)
 
     return next(e)
   })
