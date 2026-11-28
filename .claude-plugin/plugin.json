@@ -1,1 +1,1 @@
-{ "name": "context-ticker", "version": "0.1.0", "description": "A dark market look whose backdrop draws the context window as a candlestick chart that sells off as it fills", "author": { "name": "ArthaNiti" }, "types": "./types/index.d.ts" }
+{ "name": "context-ticker", "version": "0.2.0", "description": "A dark market look whose backdrop draws the context window as a candlestick chart that sells off as it fills", "author": { "name": "ArthaNiti" }, "types": "./types/index.d.ts" }
