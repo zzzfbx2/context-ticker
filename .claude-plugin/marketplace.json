@@ -1,0 +1,5 @@
+{
+  "name": "context-ticker",
+  "owner": { "name": "ArthaNiti" },
+  "plugins": [{ "name": "context-ticker", "source": "./" }]
+}
